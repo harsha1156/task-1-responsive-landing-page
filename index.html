@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CodeNest - a simple responsive landing page built with HTML and CSS.">
+  <title>CodeNest | Learn to Build the Web</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="header">
+    <div class="container nav-wrapper">
+      <a href="#" class="logo">Code<span>Nest</span></a>
+
+      <!-- CSS-only mobile menu: the checkbox stores the open/closed state -->
+      <input type="checkbox" id="menu-toggle" class="menu-toggle" aria-label="Toggle navigation menu">
+      <label for="menu-toggle" class="menu-icon" aria-hidden="true">
+        <span></span><span></span><span></span>
+      </label>
+
+      <nav class="nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>Learn to build the web, one project at a time</h1>
+          <p>CodeNest helps beginners practise HTML, CSS and JavaScript through small, hands-on projects.</p>
+          <a href="#features" class="btn">Get Started</a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <pre><code>&lt;h1&gt;Hello, World!&lt;/h1&gt;
+
+h1 {
+  color: #4f46e5;
+}</code></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features">
+      <div class="container">
+        <h2>Why CodeNest?</h2>
+        <div class="card-grid">
+          <article class="card">
+            <h3>Project Based</h3>
+            <p>Learn each concept by building something you can see and share.</p>
+          </article>
+          <article class="card">
+            <h3>Beginner Friendly</h3>
+            <p>Clear, step-by-step guidance that starts from the basics.</p>
+          </article>
+          <article class="card">
+            <h3>Responsive First</h3>
+            <p>Make pages that work well on phones, tablets and desktops.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer" id="contact">
+    <div class="container footer-wrapper">
+      <p>&copy; 2026 CodeNest. All rights reserved.</p>
+      <ul class="social">
+        <li><a href="https://github.com" target="_blank" rel="noopener">GitHub</a></li>
+        <li><a href="https://www.linkedin.com" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://x.com" target="_blank" rel="noopener">X</a></li>
+      </ul>
+    </div>
+  </footer>
+
+</body>
+</html>

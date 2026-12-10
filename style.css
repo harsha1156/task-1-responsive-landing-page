@@ -1,0 +1,214 @@
+/* ---------- Reset and variables ---------- */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;   /* width includes padding and border */
+}
+
+:root {
+  --primary: #4f46e5;
+  --primary-dark: #3730a3;
+  --text: #1f2937;
+  --muted: #4b5563;
+  --light: #f5f5ff;
+  --white: #ffffff;
+  --dark: #111827;
+  --header-height: 70px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-height);
+}
+
+body {
+  font-family: "Segoe UI", system-ui, Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+  display: flex;            /* keeps the footer at the bottom */
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main { flex: 1; }
+ul { list-style: none; }
+a { text-decoration: none; color: inherit; }
+
+.container {
+  width: min(1100px, 100% - 2.5rem);
+  margin: 0 auto;
+}
+
+/* ---------- Header (Flexbox) ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;              /* stays above page content */
+  background: var(--white);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.nav-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: var(--header-height);
+  position: relative;
+}
+
+.logo { font-size: 1.6rem; font-weight: 700; }
+.logo span { color: var(--primary); }
+
+.nav ul { display: flex; gap: 2rem; }
+.nav a { font-weight: 500; }
+.nav a:hover, .nav a:focus-visible { color: var(--primary); }
+
+/* hidden on desktop */
+.menu-toggle, .menu-icon { display: none; }
+
+/* ---------- Hero (Grid) ---------- */
+.hero {
+  background: var(--light);
+  padding: 5rem 0;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  line-height: 1.2;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+}
+
+.btn {
+  display: inline-block;
+  background: var(--primary);
+  color: var(--white);
+  padding: 0.8rem 2rem;
+  border-radius: 8px;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.2s;
+}
+
+.btn:hover, .btn:focus-visible {
+  background: var(--primary-dark);
+  transform: translateY(-2px);
+}
+
+.hero-art {
+  background: var(--dark);
+  color: #c7d2fe;
+  border-radius: 12px;
+  padding: 2rem;
+  font-size: 1.05rem;
+  overflow-x: auto;
+}
+
+/* ---------- Features ---------- */
+.features { padding: 4rem 0; text-align: center; }
+.features h2 { font-size: 2rem; margin-bottom: 2rem; }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.card {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  padding: 2rem 1.5rem;
+}
+
+.card h3 { color: var(--primary); margin-bottom: 0.5rem; }
+.card p { color: var(--muted); }
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--dark);
+  color: #d1d5db;
+  padding: 1.5rem 0;
+}
+
+.footer-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.social { display: flex; gap: 1.5rem; }
+.social a:hover, .social a:focus-visible { color: var(--white); text-decoration: underline; }
+
+/* ---------- Tablet and mobile ---------- */
+@media (max-width: 768px) {
+  /* checkbox is invisible but still usable with the keyboard */
+  .menu-toggle {
+    display: block;
+    position: absolute;
+    right: 0;
+    width: 40px;
+    height: 40px;
+    opacity: 0;
+  }
+
+  .menu-icon {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    width: 40px;
+    height: 40px;
+    margin-left: auto;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+    border-radius: 6px;
+  }
+
+  .menu-icon span {
+    width: 26px;
+    height: 3px;
+    background: var(--text);
+    border-radius: 2px;
+  }
+
+  .menu-toggle:focus-visible + .menu-icon { outline: 2px solid var(--primary); }
+
+  /* collapsed menu */
+  .nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background: var(--white);
+    box-shadow: 0 8px 8px rgba(0, 0, 0, 0.08);
+  }
+
+  .menu-toggle:checked ~ .nav { display: block; }
+
+  .nav ul { flex-direction: column; gap: 0; text-align: center; }
+  .nav a { display: block; padding: 0.8rem; }
+
+  .hero { padding: 3rem 0; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); text-align: center; }
+  .hero-art { text-align: left; font-size: 0.95rem; padding: 1.5rem; }
+
+  .card-grid { grid-template-columns: 1fr; }
+
+  .footer-wrapper { flex-direction: column; text-align: center; }
+}
